@@ -919,6 +919,24 @@ select {
     gap: 0;
   }
 
+  /* Keep long article content from widening the viewport and shifting the dock. */
+  .post-content {
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .post-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .post-content img {
+    max-width: 100%;
+    height: auto;
+  }
+
   .toc {
     position: static;
     order: -1;
@@ -970,6 +988,7 @@ select {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
