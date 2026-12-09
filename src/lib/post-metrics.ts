@@ -9,6 +9,8 @@ export interface PostMetrics {
   likedToday: boolean;
 }
 
+export type PostMetricTotals = Pick<PostMetrics, 'views' | 'likes'>;
+
 const KOREA_OFFSET_MS = 9 * 60 * 60 * 1000;
 const METRICS_SCRIPT = `
 local metrics_key = KEYS[1]
@@ -39,6 +41,17 @@ export function getKoreanDayWindow(now = new Date()) {
   return {
     day: `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
     expiresAt: Math.floor((Date.UTC(year, month, day + 1) - KOREA_OFFSET_MS) / 1000),
+  };
+}
+
+export async function readPostMetrics(
+  slug: string,
+  redis: Pick<ReturnType<typeof getRedis>, 'hgetall'> = getRedis(),
+): Promise<PostMetricTotals> {
+  const totals = await redis.hgetall<PostMetricTotals>(`blog:post:${slug}:metrics`);
+  return {
+    views: Number(totals?.views ?? 0),
+    likes: Number(totals?.likes ?? 0),
   };
 }
 

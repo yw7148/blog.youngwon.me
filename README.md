@@ -143,13 +143,21 @@ Vercel에서 GitHub 저장소를 import합니다.
 Cloudflare Web Analytics 토큰은 Vercel Project Settings의 Environment Variables에 `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN`으로 추가합니다.
 
 글별 조회수와 좋아요는 Vercel Marketplace에서 Upstash Redis를 연결한 뒤 활성화됩니다.
-Marketplace 연동이 주입하는 다음 서버 전용 환경 변수를 로컬에서도 설정합니다.
+Marketplace가 제공하는 REST URL과 쓰기 가능한 REST 토큰을 다음 서버 전용 환경 변수에 설정합니다.
+로컬에서도 같은 이름을 사용합니다.
 
 ```sh
 UPSTASH_REDIS_REST_URL=your_rest_url
 UPSTASH_REDIS_REST_TOKEN=your_rest_token
 COMMENT_HMAC_SECRET=generate_a_random_secret_of_at_least_32_bytes
 ```
+
+기존 Redis의 데이터를 별도 데이터베이스로 복원해 전환할 때는 기존 환경 변수를 보존하고
+`BLOG_REDIS_REST_URL`, `BLOG_REDIS_REST_TOKEN`을 동일한 환경에 함께 설정한 후 재배포할 수
+있습니다. 두 변수가 기존 `UPSTASH_REDIS_REST_*` 설정보다 우선하며, 하나만 설정하면 연결을
+거부합니다. 전환 전 기존 배포를 유지하면 롤백 시 기존 설정을 그대로 사용할 수 있습니다.
+전환 후 `GET /api/posts/<slug>/metrics`로 조회수·좋아요를 증가시키지 않고 읽고,
+`GET /api/posts/<slug>/comments`로 댓글 목록을 확인할 수 있습니다.
 
 조회와 좋아요는 브라우저에 저장된 익명 식별자를 기준으로 글마다 한국 날짜 기준 하루 한 번만
 집계합니다. 브라우저 저장소를 삭제하거나 시크릿 모드를 사용하면 새 방문자로 처리됩니다.
