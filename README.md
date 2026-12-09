@@ -197,6 +197,15 @@ DEL blog:comment:<comment-id>
 이 값은 브라우저에 노출되는 `PUBLIC_` 접두사를 사용하지 않습니다. 로컬 설정 예시는
 `.env.example`을 `.env`로 복사해 사용합니다.
 
+### Portfolio · DevHub 연결
+
+Portfolio(`https://youngwon.me/ko`)는 공통 메뉴와 푸터에서 항상 이동할 수 있습니다.
+DevHub(`https://devhub.youngwon.me/`)는 기본적으로 메뉴와 푸터에 표시하지 않습니다.
+DevHub 운영 배포 및 DNS 연결을 마치고 HTTPS 접속과 실제 페이지 이동을 확인한 뒤,
+Vercel의 해당 환경(Preview 또는 Production)에 `PUBLIC_DEVHUB_ENABLED=true`를 설정하고
+블로그를 다시 배포합니다. DevHub 이용이 중단되면 이 값을 제거하거나 `false`로 바꾸고
+다시 배포해 링크를 숨깁니다. 이 설정은 비밀값이 아니며, 로컬에서도 동일하게 검증할 수 있습니다.
+
 ## Cloudflare DNS 연결
 
 Cloudflare에서 `youngwon.me` zone에 다음 레코드를 추가합니다.

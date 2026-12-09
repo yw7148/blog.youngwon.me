@@ -34,3 +34,8 @@ export const AUTHOR = {
   github: 'https://github.com/yw7148',
   email: 'mailto:youngwon@youngwon.me',
 } as const;
+
+// Enable only after the public DevHub domain is ready for visitors.
+export function getDevHubUrl(enabled: string | undefined) {
+  return enabled === 'true' ? 'https://devhub.youngwon.me/' : undefined;
+}
