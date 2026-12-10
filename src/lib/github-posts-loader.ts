@@ -1,5 +1,6 @@
 import { parseFrontmatter } from 'astro/markdown';
 import type { LiveLoader } from 'astro/loaders';
+import { restoreOwnedAssetImages } from './owned-asset-images';
 
 interface Heading {
   depth: number;
@@ -169,7 +170,7 @@ async function renderMarkdown(body: string) {
     );
   }
 
-  return response.text();
+  return restoreOwnedAssetImages(await response.text());
 }
 
 async function loadPost(id: string, renderBody: boolean) {
