@@ -7,7 +7,7 @@ const camo = (url) => `https://camo.githubusercontent.com/${'b'.repeat(64)}/${Bu
 const image = (url, src = camo(url)) => `<img src="${src}" alt="대표 &quot; 이미지" data-canonical-src="${url}" style="max-width: 100%;">`;
 
 test('restores the GitHub Markdown API image and generated link for owned raster and SVG assets', () => {
-  for (const url of [own(), own('svg')]) {
+  for (const url of [own(), own('svg'), `https://assets.youngwon.me/releases/blog-content/${'a'.repeat(40)}/images/cover.webp`]) {
     const html = `<p dir="auto"><a target="_blank" rel="noopener noreferrer nofollow" href="${camo(url)}">${image(url)}</a></p>`;
     assert.equal(restoreOwnedAssetImages(html), html.replaceAll(camo(url), url));
   }
