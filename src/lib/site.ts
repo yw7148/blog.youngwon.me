@@ -3,6 +3,7 @@ export const SITE = {
   description:
     '완료 기준과 반드시 지켜야 할 조건을 세우고, 설계부터 운영까지 검증한 과정을 기록하는 백엔드 기술 블로그.',
   url: 'https://blog.youngwon.me',
+  ogDefaultImage: 'https://assets.youngwon.me/blog/og-default.63f19b37243f9548f0461485d4f59feb046504f91339347994c4e0e681d573af.png',
   author: 'Youngwon Kim',
   locale: 'ko_KR',
   categories: [

@@ -44,7 +44,7 @@ test('falls back safely when images are missing, relative, malformed, or unsuppo
     'data:image/png;base64,a', 'javascript:alert(1)', 'https://example.com/flow.svg',
     'https://user:password@example.com/image.png']) {
     const result = getPostImage({ title: '글 제목', body: `![이미지](${image})`, ogImage: image });
-    assert.equal(result.url, 'https://blog.youngwon.me/og-default.png');
+    assert.equal(result.url, 'https://assets.youngwon.me/blog/og-default.63f19b37243f9548f0461485d4f59feb046504f91339347994c4e0e681d573af.png');
     assert.equal(result.isDefault, true);
   }
   assert.equal(getPostImage({ title: '글 제목', body: '' }).isDefault, true);
