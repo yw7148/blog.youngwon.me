@@ -1,6 +1,6 @@
 // GitHub's Markdown API proxies non-GitHub images through Camo. Restore only the
 // blog's own content-addressed assets; leave all other sanitized markup intact.
-const ownedImageUrl = /^https:\/\/assets\.youngwon\.me\/blog\/[a-zA-Z0-9_-]+\.[a-f0-9]{64}\.(?:png|svg)$/;
+const ownedImageUrl = /^https:\/\/assets\.youngwon\.me\/(?:blog\/[a-zA-Z0-9_-]+\.[a-f0-9]{64}|releases\/blog-content\/[a-f0-9]{40}\/images\/[a-zA-Z0-9_-]+)\.(?:png|svg|jpe?g|webp|avif|gif)$/;
 const camoUrl = /^https:\/\/camo\.githubusercontent\.com\/[a-f0-9]+\/([a-f0-9]+)$/;
 
 export function restoreOwnedAssetImages(html: string) {
