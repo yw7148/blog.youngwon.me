@@ -37,7 +37,7 @@ export function getPostImage(data: Pick<Post['data'], 'title' | 'body' | 'ogImag
     if (url) return { url, alt: match[1] || data.title, isDefault: false };
   }
 
-  return { url: new URL('/og-default.png', SITE.url).toString(), alt: SITE.title, isDefault: true };
+  return { url: SITE.ogDefaultImage, alt: SITE.title, isDefault: true };
 }
 
 export function serializeJsonLd(value: unknown) {
