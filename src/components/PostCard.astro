@@ -6,16 +6,22 @@ import { tagHref } from '../lib/tags';
 
 interface Props {
   post: Post;
+  compact?: { topics: string[]; hidden: boolean };
 }
 
-const { post } = Astro.props;
+const { post, compact } = Astro.props;
 const readingTime = getReadingTime(post.data.body);
-const image = getPostImage(post.data);
+const image = compact ? undefined : getPostImage(post.data);
+const Heading = compact ? 'h2' : 'h3';
 ---
 
-<article class="post-card">
+<article
+  class:list={['post-card', { 'post-card--compact': compact }]}
+  data-post-topics={compact?.topics.join(' ')}
+  hidden={compact?.hidden}
+>
   {
-    !image.isDefault && (
+    image && !image.isDefault && (
       <img
         class="post-card-image"
         src={image.url}
@@ -34,11 +40,59 @@ const image = getPostImage(post.data);
       <span aria-hidden="true">·</span>
       <span>{readingTime}분</span>
     </div>
-    <h3>
+    <Heading>
       <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-    </h3>
-    <div class="tag-row" aria-label="태그">
-      {post.data.tags.map((tag) => <a href={tagHref(tag)}>{tag}</a>)}
-    </div>
+    </Heading>
+    {!compact && (
+      <div class="tag-row" aria-label="태그">
+        {post.data.tags.map((tag) => <a href={tagHref(tag)}>{tag}</a>)}
+      </div>
+    )}
   </div>
 </article>
+
+<style>
+  .post-card--compact .post-card-content {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+
+  .post-card--compact h2 {
+    margin: 0;
+    font-size: clamp(1.16rem, 2.4vw, 1.42rem);
+    font-weight: 670;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .post-card--compact h2 a {
+    scroll-margin-block: 84px;
+    text-decoration: none;
+  }
+
+  .post-card--compact h2 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .post-card--compact .post-card-meta {
+    order: 1;
+    flex: none;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 630px) {
+    .post-card--compact {
+      padding-block: 15px;
+    }
+
+    .post-card--compact .post-card-content {
+      flex-direction: column;
+      gap: 5px;
+    }
+  }
+</style>

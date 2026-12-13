@@ -6,24 +6,6 @@ export const SITE = {
   ogDefaultImage: 'https://assets.youngwon.me/blog/og-default.63f19b37243f9548f0461485d4f59feb046504f91339347994c4e0e681d573af.png',
   author: 'Youngwon Kim',
   locale: 'ko_KR',
-  categories: [
-    {
-      title: '설계와 모델링',
-      tag: 'Domain Design',
-    },
-    {
-      title: '경계와 일관성',
-      tag: 'Spring',
-    },
-    {
-      title: 'API와 협업',
-      tag: 'API Design',
-    },
-    {
-      title: '운영과 성능',
-      tag: 'Operations',
-    },
-  ],
 } as const;
 
 export const AUTHOR = {

@@ -2,11 +2,12 @@
 import { AUTHOR, SITE, getDevHubUrl } from '../lib/site';
 
 const devHubUrl = getDevHubUrl(import.meta.env.PUBLIC_DEVHUB_ENABLED);
+const isHome = Astro.url.pathname === '/';
 ---
 
 <footer class="site-footer">
-  <div class="content-width footer-inner">
-    <p>{SITE.author} · 완료의 기준과 검증 과정을 남기는 백엔드 기술 블로그</p>
+  <div class:list={['content-width', 'footer-inner', { 'footer-inner--home': isHome }]}>
+    {!isHome && <p>{SITE.author} · 완료의 기준과 검증 과정을 남기는 백엔드 기술 블로그</p>}
     <div class="footer-links" aria-label="보조 링크">
       <a href={AUTHOR.portfolio}>Portfolio</a>
       {devHubUrl && <a href={devHubUrl}>DevHub</a>}
@@ -16,3 +17,10 @@ const devHubUrl = getDevHubUrl(import.meta.env.PUBLIC_DEVHUB_ENABLED);
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-inner--home {
+    align-items: center;
+    justify-content: center;
+  }
+</style>
