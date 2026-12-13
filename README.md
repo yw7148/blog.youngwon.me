@@ -252,8 +252,11 @@ Vercel 프로젝트의 Domains 화면에서 `blog.youngwon.me`를 추가하고, 
 - 게시글별 최신순 댓글, 20개 단위 더 보기, HMAC 기반 작성 빈도 제한
 - 반응형 레이아웃과 다크 모드
 
-### Production static assets (OCI)
+### 운영 정적 파일
 
-Vercel production builds publish the generated `.vercel/output/static` tree, including Astro JS/CSS and embedded fonts, public icons, OG image, and robots.txt, under `https://assets.youngwon.me/releases/blog/<deployment-id>/`. SSR pages, live RSS/sitemap, API responses, and server function files are excluded. The build is blocked until the CDN returns every file with matching SHA-256, length, MIME, CORS, and immutable cache headers; the release receipt is `_manifest.json`. Stable public metadata paths use same-origin rewrites with revalidation; old hashed assets remain available for rollback. Local and preview builds upload nothing. WIF credentials live only in the production build environment.
+Vercel이 Astro의 JS, CSS, 폰트, 아이콘과 robots.txt를 서비스합니다. 이전에 공개한
+동일 출처 해시 파일의 호환 경로는 현재 배포에 해당 파일이 없을 때 적용됩니다.
 
-Post media are updated independently by the content repository on main after verification. App markup restores canonical owned CDN image URLs from GitHub Camo without touching third-party URLs.
+게시글 이미지와 기본 공유 이미지는 OCI의 불변 CDN URL을 사용합니다.
+`/og-default.png`는 기존 공유 링크를 유지하는 경로입니다. 게시글 이미지는
+콘텐츠 저장소 main에서 독립적으로 검증하고 발행합니다.
