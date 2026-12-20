@@ -8,24 +8,6 @@ export const SITE = {
   ogDefaultImage: `https://blog.youngwon.me${OG_DEFAULT_IMAGE_PATH}`,
   author: 'Youngwon Kim',
   locale: 'ko_KR',
-  categories: [
-    {
-      title: '설계와 모델링',
-      tag: 'Domain Design',
-    },
-    {
-      title: '경계와 일관성',
-      tag: 'Spring',
-    },
-    {
-      title: 'API와 협업',
-      tag: 'API Design',
-    },
-    {
-      title: '운영과 성능',
-      tag: 'Operations',
-    },
-  ],
 } as const;
 
 export const AUTHOR = {

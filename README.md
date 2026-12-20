@@ -4,6 +4,8 @@
 
 [블로그](https://blog.youngwon.me/) · [전체 글](https://blog.youngwon.me/posts/) · [RSS](https://blog.youngwon.me/rss.xml) · [Markdown 원고](https://github.com/yw7148/blog.youngwon.me-content)
 
+홈에서는 글을 최신순으로 보고, 공개 원고의 태그를 바탕으로 멱등성, 결제, 마이그레이션, 트랜잭션, 랭킹을 골라 읽을 수 있습니다.
+
 [![Youngwon Tech Blog 홈의 소개와 최신 글 두 편의 제목, 읽기 시간, 태그](docs/images/blog-home.webp)](https://blog.youngwon.me/)
 
 ## 로컬 실행
