@@ -64,7 +64,7 @@ GitHub 토큰, Redis 자격 증명, 댓글 비밀값은 서버 전용입니다. 
 <details>
 <summary>배포와 운영</summary>
 
-Vercel에서 Astro 프리셋으로 GitHub 저장소를 연결하고 필요한 환경 변수를 프로젝트 설정에 추가합니다. [`vercel.json`](vercel.json)은 `npm run build` 후 이전 정적 파일의 호환 경로를 추가합니다. Vercel이 앱의 JS·CSS·폰트·아이콘을 제공하고, 게시글 이미지와 기본 공유 이미지는 OCI CDN에서 제공합니다. `/og-default.png`는 기존 공유 링크를 유지합니다.
+Vercel에서 Astro 프리셋으로 GitHub 저장소를 연결하고 필요한 환경 변수를 프로젝트 설정에 추가합니다. [`vercel.json`](vercel.json)은 `npm run build` 후 이전 정적 파일의 호환 경로를 추가합니다. Vercel은 앱의 JS·CSS·폰트·아이콘과 기본 공유 이미지를 제공하고, 게시글 이미지는 OCI CDN에서 제공합니다. 기존 공유 경로 `/og-default.png`는 새 기본 공유 이미지로 리디렉션합니다.
 
 - **도메인** Vercel에 `blog.youngwon.me`를 추가하고 Cloudflare의 `blog` CNAME을 Vercel이 안내하는 대상으로 연결합니다. 프록시는 DNS only로 설정합니다. 도메인 변경 시 [`astro.config.mjs`](astro.config.mjs)와 [`src/lib/site.ts`](src/lib/site.ts)의 사이트 URL을 함께 갱신합니다.
 - **검색 노출** Search Console에 [사이트맵](https://blog.youngwon.me/sitemap.xml)을 제출하고 [`robots.txt`](https://blog.youngwon.me/robots.txt), 대표 글의 canonical URL과 모바일 표시를 확인합니다.

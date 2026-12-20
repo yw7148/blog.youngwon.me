@@ -982,8 +982,27 @@ select {
   font-size: 0.92rem;
 }
 
-.footer-inner p {
+.footer-signature {
   margin: 0;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.footer-author {
+  white-space: nowrap;
+}
+
+.footer-brand-mark {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  margin-inline-end: 0.35em;
+  vertical-align: -0.25em;
+  background: url('/brand/flight/light-large.svg') center / contain no-repeat;
+}
+
+:root[data-theme='dark'] .footer-brand-mark {
+  background-image: url('/brand/flight/dark-large.svg');
 }
 
 .footer-links {
