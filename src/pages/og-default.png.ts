@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE } from '../lib/site';
+import { OG_DEFAULT_IMAGE_PATH } from '../lib/site';
 
-export const GET: APIRoute = ({ redirect }) => redirect(SITE.ogDefaultImage, 307);
+export const GET: APIRoute = ({ redirect }) => redirect(OG_DEFAULT_IMAGE_PATH, 307);
 export const HEAD = GET;
