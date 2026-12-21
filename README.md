@@ -1,8 +1,14 @@
 # Youngwon Tech Blog
 
-백엔드 시스템을 설계하고 운영하면서 어떤 기준을 세웠고 어떻게 검증했는지 기록하는 기술 블로그입니다. Markdown 원고는 별도 저장소에서 관리하고, 이 Astro 사이트에서 글 목록과 본문을 발행합니다.
+> [!IMPORTANT]
+> 블로그 앱을 [youngwon-frontend의 `apps/blog`](https://github.com/yw7148/youngwon-frontend/tree/main/apps/blog)로 옮겼습니다. 이 저장소는 이전 버전과 개발 이력을 보관합니다.
+> 앞으로 블로그 앱 관련 이슈와 변경 제안은 [모노레포](https://github.com/yw7148/youngwon-frontend/issues)에 남겨 주세요.
 
-[블로그](https://blog.youngwon.me/) · [전체 글](https://blog.youngwon.me/posts/) · [RSS](https://blog.youngwon.me/rss.xml) · [Markdown 원고](https://github.com/yw7148/blog.youngwon.me-content)
+[블로그](https://blog.youngwon.me/) · [RSS](https://blog.youngwon.me/rss.xml) · [Markdown 원고](https://github.com/yw7148/blog.youngwon.me-content) · [이전 기록](https://github.com/yw7148/youngwon-frontend/pull/79)
+
+## 이전 버전
+
+아래 화면과 실행 방법은 이전 당시의 기록입니다. 현재 개발 및 배포 방법은 [블로그 README](https://github.com/yw7148/youngwon-frontend/blob/main/apps/blog/README.md)를 참고하세요.
 
 홈에서는 글을 최신순으로 보고, 공개 원고의 태그를 바탕으로 멱등성, 결제, 마이그레이션, 트랜잭션, 랭킹을 골라 읽을 수 있습니다.
 
